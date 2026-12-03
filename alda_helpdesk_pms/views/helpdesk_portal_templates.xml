@@ -20,13 +20,14 @@
                             class="text-end"
                             t-if="groupby != 'pms_property_id'"
                         >Property</th>
+                        <th class="text-end" t-if="groupby != 'pms_room_id'">Room</th>
                         <th
                             id="ticket_user_header"
                             t-if="groupby != 'user'"
                         >Assigned to</th>
                         <th
                             t-if="groupby != 'stage'"
-                            colspan="5"
+                            colspan="6"
                             class="text-end"
                         >Stage</th>
                     </tr>
@@ -34,20 +35,20 @@
                 <t t-foreach="grouped_tickets" t-as="tickets">
                     <tbody>
                         <tr t-if="not groupby =='none'" class="table-light">
-                            <th t-if="groupby == 'stage'" colspan="5">
+                            <th t-if="groupby == 'stage'" colspan="6">
                                 <span t-field="tickets[0].stage_id.name" />
                             </th>
-                            <th t-if="groupby == 'pms_property_id'" colspan="5">
+                            <th t-if="groupby == 'pms_property_id'" colspan="6">
                                 <span t-field="tickets[0].pms_property_id.name" />
                             </th>
-                            <th t-if="groupby == 'user'" colspan="5">
+                            <th t-if="groupby == 'user'" colspan="6">
                                 <span
                                     t-if="tickets[0].user_id"
                                     t-out="tickets[0].user_id.name"
                                 />
                                 <span t-else="">Unassigned</span>
                             </th>
-                            <th t-if="groupby == 'create_date'" colspan="5">
+                            <th t-if="groupby == 'create_date'" colspan="6">
                                 <span t-field="tickets[0].create_date" />
                             </th>
                         </tr>
@@ -68,6 +69,9 @@
                             </td>
                             <td class="text-end" t-if="groupby != 'pms_property_id'">
                                 <span t-field="ticket.pms_property_id" />
+                            </td>
+                            <td class="text-end" t-if="groupby != 'pms_room_id'">
+                                <span t-field="ticket.pms_room_id" />
                             </td>
                             <td id="ticket_user_body" t-if="groupby != 'user'">
                                 <img
