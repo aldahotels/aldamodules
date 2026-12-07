@@ -4,7 +4,7 @@
 {
     "name": "PMS Data Bi",
     "summary": "Export hotel data for business intelligence",
-    "version": "16.0.0.0.0",
+    "version": "16.0.0.0.1",
     "license": "AGPL-3",
     "author": "Jose Luis Algara (Alda hotels) <osotranquilo@gmail.com>, "
     "Odoo Community Association (OCA)",

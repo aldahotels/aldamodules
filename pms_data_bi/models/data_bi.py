@@ -638,20 +638,68 @@ class DataBi(models.Model):
         return dic_pais
 
     @api.model
+    def _data_bi_board_services(self, hotels):
+        """The board services of the hotels, with the ids BI has always had.
+
+        Board services are products now. The ones migrated from before keep
+        their old id (pms.board.service.legacy); a new one goes by its own.
+        """
+        legacy = self.env["pms.board.service.legacy"].sudo().with_context(
+            active_test=False
+        )
+        templates = (
+            self.env["product.template"]
+            .sudo()
+            .search([("is_board_service", "=", True)])
+            .filtered(
+                lambda r: r != r._room_only_board_service()
+                and (
+                    not r.pms_property_ids
+                    or any(p.id in hotels.ids for p in r.pms_property_ids)
+                )
+            )
+        )
+        result = []
+        for template in templates:
+            copy = legacy.search([("board_service_id", "=", template.id)], limit=1)
+            result.append(
+                {
+                    "id": copy.legacy_board_service_id if copy else template.id,
+                    "name": template.name,
+                }
+            )
+        return result
+
+    @api.model
+    def _data_bi_board_service_id(self, reservation):
+        """The id BI has for the board service of a reservation: the copy per
+        room type it had before board services were products, or the board
+        service product for a new one; 0 without board service."""
+        board = reservation.board_service_id
+        if not board:
+            return 0
+        copy = (
+            self.env["pms.board.service.legacy"]
+            .sudo()
+            .with_context(active_test=False)
+            .search(
+                [
+                    ("board_service_id", "=", board.id),
+                    ("pms_room_type_id", "=", reservation.room_type_id.id),
+                    ("pms_property_id", "=", reservation.pms_property_id.id),
+                ],
+                limit=1,
+            )
+        )
+        return copy.legacy_id if copy else board.id
+
+    @api.model
     def data_bi_regimen(self, hotels=False):
         # Diccionario con los Board Services [5]
         dic_regimen = []
         if not hotels:
             hotels = self.env["pms.property"].sudo().search([])
-        board_services = (
-            self.env["pms.board.service"]
-            .sudo()
-            .search([])
-            .filtered(
-                lambda r: not r.pms_property_ids
-                or any([p.id in hotels.ids for p in r.pms_property_ids])
-            )
-        )
+        board_services = self._data_bi_board_services(hotels)
         # _logger.info("DataBi: Calculating %s board services",
         dic_regimen.append(
             {
@@ -971,11 +1019,7 @@ class DataBi(models.Model):
                 else:
                     id_segmen = 0
 
-                regimen = (
-                    0
-                    if not linea.reservation_id.board_service_room_id
-                    else linea.reservation_id.board_service_room_id.id
-                )
+                regimen = self._data_bi_board_service_id(linea.reservation_id)
 
                 cuna = 0
                 for service in linea.reservation_id.service_ids:
