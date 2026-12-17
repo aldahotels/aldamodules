@@ -20,8 +20,8 @@
 
 {
     "name": "Custom login by token",
-    "summary": "Allows login using signup token",
-    "version": "16.0.1.0.1",
+    "summary": "Deprecated: the signup token no longer works as a password",
+    "version": "16.0.1.0.2",
     "author": "Comunitea Servicios Tecnológicos S.L., Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/pms",
     "license": "AGPL-3",
