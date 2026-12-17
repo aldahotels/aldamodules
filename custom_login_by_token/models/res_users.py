@@ -17,7 +17,7 @@
 #    along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 ##############################################################################
-from odoo import SUPERUSER_ID, exceptions, models
+from odoo import models
 
 
 class ResUsers(models.Model):
@@ -25,22 +25,9 @@ class ResUsers(models.Model):
     _inherit = "res.users"
 
     def _check_credentials(self, password, env):
-        try:
-            return super(ResUsers, self)._check_credentials(password, env)
-
-        except exceptions.AccessDenied:
-            # Just be sure that parent methods aren't wrong
-            users = self.with_user(SUPERUSER_ID).search([("id", "=", self._uid)])
-            if not users:
-                raise
-            # The signup token is only a password for portal users (purchase portal
-            # login by link): an internal account must never open with a leaked token.
-            if not users.share:
-                raise
-
-            if (
-                not self.signup_token
-                or not self.signup_valid
-                or self.signup_token != password
-            ):
-                raise
+        # The signup token used to work as a password for portal users, for the
+        # purchase portal login by link. That link is gone, and whoever reads an
+        # invitation must not be able to open the account with it, so only the
+        # standard checks apply. The module stays loadable until it is
+        # uninstalled.
+        return super()._check_credentials(password, env)

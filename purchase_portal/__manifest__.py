@@ -21,7 +21,7 @@
 {
     "name": "Purchase portal",
     "summary": "Allow to make a purchase request from the portal",
-    "version": "16.0.1.0.0",
+    "version": "16.0.1.0.1",
     "author": "Comunitea Servicios Tecnológicos S.L., Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/pms",
     "license": "AGPL-3",
@@ -32,7 +32,6 @@
         "purchase_request",
         "purchase_request_tier_validation",
         "auth_signup",
-        "custom_login_by_token",
         "point_of_sale",
         "website_sale",
         "stock",
