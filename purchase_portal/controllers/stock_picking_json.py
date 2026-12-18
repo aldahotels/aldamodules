@@ -30,7 +30,7 @@ class StockPickingJsonMethods(http.Controller):
     @http.route(
         ["/stock_picking_line_edit"],
         type="json",
-        auth="public",
+        auth="user",
         methods=["POST"],
         website=True,
         csrf=False,
@@ -73,7 +73,7 @@ class StockPickingJsonMethods(http.Controller):
     @http.route(
         ["/stock_picking_validate"],
         type="json",
-        auth="public",
+        auth="user",
         methods=["POST"],
         website=True,
         csrf=False,
