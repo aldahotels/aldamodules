@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <odoo>
-    <!-- Extend the enterprise ticket form to add block classification and episodes -->
+    <!-- Extend the enterprise ticket form to add block classification -->
     <record id="helpdesk_ticket_form_inherit_block" model="ir.ui.view">
         <field name="name">helpdesk.ticket.form.inherit.block</field>
         <field name="model">helpdesk.ticket</field>
@@ -12,27 +12,6 @@
             <!-- Add classification field after room_closure_reason_id -->
             <xpath expr="//field[@name='room_closure_reason_id']" position="after">
                 <field name="block_classification" readonly="1" />
-                <field
-                    name="block_episode_ids"
-                    widget="many2many_tags"
-                    options="{'color_field': 'color'}"
-                    optional="hide"
-                />
-            </xpath>
-            <!-- Add episodes field in the main sheet -->
-            <xpath expr="//sheet" position="inside">
-                <group string="Episodios de bloqueo">
-                    <field name="block_episode_ids" readonly="1">
-                        <tree create="0" delete="0" edit="0">
-                            <field name="name" />
-                            <field name="room_id" />
-                            <field name="date_start" />
-                            <field name="date_end" />
-                            <field name="state" />
-                            <field name="duration_days" />
-                        </tree>
-                    </field>
-                </group>
             </xpath>
         </field>
     </record>
