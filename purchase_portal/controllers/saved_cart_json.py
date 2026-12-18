@@ -29,7 +29,7 @@ class SavedCartJsonMethods(http.Controller):
     @http.route(
         ["/saved_cart_item_edit"],
         type="json",
-        auth="public",
+        auth="user",
         methods=["POST"],
         website=True,
         csrf=False,
@@ -67,7 +67,7 @@ class SavedCartJsonMethods(http.Controller):
     @http.route(
         ["/saved_cart_edit"],
         type="json",
-        auth="public",
+        auth="user",
         methods=["POST"],
         website=True,
         csrf=False,
