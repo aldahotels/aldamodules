@@ -134,6 +134,12 @@
             </xpath>
             <xpath expr="//field[@name='email_cc']" position="after">
                 <field name="company_external_id" widget="boolean_toggle" />
+                <field
+                    name="external_supplier_id"
+                    options="{'no_quick_create': True}"
+                    context="{'res_partner_search_mode': 'supplier', 'default_is_company': True}"
+                    attrs="{'invisible': [('company_external_id', '=', False)]}"
+                />
                 <field name="is_room" invisible="1" />
                 <field
                     name="is_property_operated_normaly"
@@ -212,6 +218,7 @@
                     options="{'color_field': 'color'}"
                 />
                 <field name="company_external_id" optional="hide" />
+                <field name="external_supplier_id" optional="hide" />
             </xpath>
         </field>
     </record>
@@ -258,6 +265,7 @@
                 <field name="is_room_blocked" />
                 <field name="is_room" />
                 <field name="company_external_id" />
+                <field name="external_supplier_id" />
                 <field name="location_type" />
             </xpath>
             <xpath expr="//group" position="inside">
@@ -286,6 +294,11 @@
                     name="group_company_external"
                     context="{'group_by': 'company_external_id'}"
                 />
+                <filter
+                    string="External Supplier"
+                    name="group_external_supplier"
+                    context="{'group_by': 'external_supplier_id'}"
+                />
             </xpath>
             <xpath expr="//filter[@name='my_follow_ticket']" position="before">
                 <filter
@@ -312,6 +325,11 @@
                     string="Repair External ID"
                     name="filter_company_external"
                     domain="[('company_external_id','!=', False)]"
+                />
+                <filter
+                    string="External company without supplier"
+                    name="filter_external_without_supplier"
+                    domain="[('company_external_id', '=', True), ('external_supplier_id', '=', False)]"
                 />
                 <separator />
             </xpath>

@@ -127,6 +127,16 @@ class HelpdeskTicket(models.Model):
         help="Indicates if the ticket is linked to an external repair ID.",
     )
 
+    external_supplier_id = fields.Many2one(
+        comodel_name="res.partner",
+        string="External Supplier",
+        domain="[('supplier_rank', '>', 0),"
+        " '|', ('parent_id', '=', False), ('is_company', '=', True)]",
+        tracking=True,
+        index="btree_not_null",
+        help="Supplier that carries out the repair of this ticket.",
+    )
+
     purchase_additional_comment = fields.Text(
         help="Additional comment entered by the user in purchase request tickets.",
     )
@@ -227,6 +237,11 @@ class HelpdeskTicket(models.Model):
     def _onchange_is_room(self):
         if self.is_room or self.is_bathroom:
             self.is_property_operated_normaly = True
+
+    @api.onchange("company_external_id")
+    def _onchange_company_external_id(self):
+        if not self.company_external_id:
+            self.external_supplier_id = False
 
     @api.onchange("is_room_blocked")
     def _onchange_is_room_blocked(self):
